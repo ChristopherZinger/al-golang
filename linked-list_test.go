@@ -112,5 +112,13 @@ func TestReverseIterative(t *testing.T) {
 			}
 			n = n.Next()
 		}
+
+		if len(testCase.expect) > 0 && ll.Root().value != testCase.expect[0] {
+			t.Errorf("Wrong root after reversal, got %v expected %v",
+				ll.Root(),
+				testCase.expect[0],
+			)
+		}
 	}
 }
+

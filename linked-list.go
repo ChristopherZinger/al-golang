@@ -127,6 +127,30 @@ func (ll *LinkedList[E]) ReverseIterative() *Node[E] {
 	}
 }
 
+/* returns new root */
+func (ll *LinkedList[E]) ReverseRecursive() *Node[E] {
+	root := ll.Root()
+	if root == nil {
+		return nil
+	}
+	if root.Next() == nil {
+		return root
+	}
+
+	newRoot := reverse(nil, root)
+	ll.SetRoot(newRoot)
+	return newRoot
+}
+
+func reverse[E any](prev *Node[E], curr *Node[E]) *Node[E] {
+	if curr == nil {
+		return prev
+	}
+	n := curr.Next()
+	curr.SetNext(prev)
+	return reverse(curr, n)
+}
+
 func CreateLinkedList[E any](items []E) *LinkedList[E] {
 	ll := LinkedList[E]{}
 	if items == nil {
